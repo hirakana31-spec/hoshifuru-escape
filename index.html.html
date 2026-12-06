@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>星降る観測所 — 館の真実をあばけ</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#17243a;--panel2:#21334d;--line:#405875;--text:#f2f5fb;--muted:#b6c5d9;--gold:#f2d18b;--cyan:#9bdbe8;--violet:#b9a8ef;--good:#a8d7b5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#344b70 0,#111c30 48%,#080e19 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{padding:25px 16px 18px;text-align:center;background:#0c1423d9;border-bottom:1px solid #3c526f}
+.eyebrow{font-size:10px;letter-spacing:.28em;color:var(--cyan)}h1{font-family:Georgia,serif;font-size:clamp(23px,6vw,32px);letter-spacing:.04em;color:var(--gold);margin:8px 0 5px}header p{font-size:12px;color:var(--muted);margin:0}
+main{max-width:900px;margin:auto;padding:12px;display:grid;gap:12px}
+.layout{display:grid;gap:12px}.card{background:linear-gradient(145deg,#1c2d46f5,#111d30f5);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 10px 28px #0004}
+.roomhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.roomhead h2{font-size:20px;margin:0}.chapter{font-size:10px;letter-spacing:.12em;color:var(--cyan);border:1px solid #527b8c;border-radius:30px;padding:6px 9px;white-space:nowrap}
+.scene{margin-top:13px;min-height:170px;padding:17px;border-radius:14px;background:linear-gradient(145deg,#304968,#192b43 72%);border:1px solid #526d8b;position:relative;overflow:hidden}
+.scene:after{content:"✦   ·     ✧       ·   ✦";position:absolute;right:12px;top:9px;color:#d9e7ff55;letter-spacing:8px;font-size:13px}
+.scene .emoji{font-size:39px}.scene h3{font-family:Georgia,serif;color:var(--gold);font-size:19px;margin:7px 0}.scene p{font-size:13px;line-height:1.85;margin:0;color:#e1eaf5;white-space:pre-line}
+.section{font-size:14px;letter-spacing:.04em;color:var(--gold);margin:0 0 11px}.sub{font-size:11px;color:var(--muted);margin:-5px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.object,.item,.navbtn,.toolbtn,.choice,.actionbtn{border:1px solid #506987;background:linear-gradient(145deg,#2a405e,#20344f);color:var(--text);border-radius:12px;padding:11px;cursor:pointer;min-height:54px}
+.object{text-align:left}.object strong{display:block;font-size:13px}.object small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:4px}
+button:active{transform:scale(.985);filter:brightness(1.15)}button:disabled{opacity:.35;cursor:default;transform:none}
+.item{font-size:12px;text-align:center;min-height:48px;padding:9px}.item.selected{border:2px solid var(--gold);background:#4b4a50;box-shadow:0 0 0 2px #f2d18b22}
+.item.empty{grid-column:1/-1;text-align:left;color:var(--muted)}
+.help,.muted{font-size:11px;line-height:1.65;color:var(--muted);margin:9px 0 0}
+.nav,.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.navbtn,.toolbtn{flex:1;text-align:center;min-width:105px;min-height:45px;font-size:12px}
+.notes p{font-size:12px;line-height:1.65;color:#dce7f5;margin:0;padding:7px 0;border-bottom:1px solid #344a64}.notes p:last-child{border:0}
+.badge{display:inline-block;color:var(--good);font-size:10px;border:1px solid #527d66;border-radius:20px;padding:3px 7px;margin-left:5px}
+.progress{height:5px;background:#0b1422;border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6faec2,#f2d18b);transition:width .3s}
+.log{font-size:11px;line-height:1.55;color:var(--cyan);margin-top:9px;min-height:17px}
+.overlay{display:none;position:fixed;inset:0;background:#030812df;z-index:10;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.overlay.open{display:flex}.dialog{width:100%;max-width:540px;max-height:88vh;overflow:auto;background:linear-gradient(145deg,#21344f,#111d30);border:1px solid #8196b2;border-radius:19px;padding:19px;box-shadow:0 18px 60px #000b}
+.dialog h2{font-family:Georgia,serif;font-size:20px;color:var(--gold);margin:0 0 10px}.dialog p{font-size:13px;line-height:1.8;color:#e3ebf6;white-space:pre-line;margin:0 0 13px}
+.dialogactions{display:grid;gap:8px}.choice{width:100%;text-align:left;min-height:48px;font-size:13px}.choice.correct{border-color:#8bc7a0}.close{width:100%;text-align:center;background:#66512e;border-color:#d4b36e;margin-top:10px;min-height:46px}
+.evidence{border:1px solid #506987;border-radius:11px;padding:10px;margin:7px 0;background:#132238}.evidence b{color:var(--gold);font-size:12px}.evidence p{font-size:11px;margin:4px 0 0;color:var(--muted)}
+.endmark{font-family:Georgia,serif;color:var(--gold);text-align:center;font-size:22px;letter-spacing:.12em;margin:16px 0}
+@media(min-width:700px){main{padding:18px}.layout{grid-template-columns:1.35fr .85fr;align-items:start}.left,.right{display:grid;gap:12px}.overlay{align-items:center}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">THE STARFALL OBSERVATORY · MYSTERY ESCAPE</div><h1>星降る観測所</h1><p>この館に隠された真実をあばけ。</p></header>
+<main>
+<div class="layout">
+<div class="left">
+<section class="card">
+ <div class="roomhead"><h2 id="roomName">観測所の玄関</h2><span class="chapter" id="chapter">PROLOGUE</span></div>
+ <div class="scene"><div class="emoji" id="emoji">🏚️</div><h3 id="sceneTitle">百年目の訪問者</h3><p id="description"></p></div>
+ <div class="progress"><span id="progress"></span></div>
+ <p class="muted" id="progressText">発見した証拠 0 / 7</p>
+</section>
+<section class="card">
+ <h3 class="section">✦ 調べる場所</h3><p class="sub">気になる場所をタップ。持ち物を選んでから使うこともできる。</p><div class="grid" id="objects"></div>
+ <div class="nav" id="navigation"></div>
+</section>
+</div>
+<div class="right">
+<section class="card">
+ <h3 class="section">🎒 持ち物</h3><div class="grid" id="inventory"></div><p class="help" id="itemHelp">アイテムを選ぶと、使えそうな場所を調べられるよ。同じアイテムをもう一度タップすると解除。</p>
+</section>
+<section class="card">
+ <h3 class="section">📓 調査記録</h3><div class="notes" id="notes"><p>まだ証拠は見つかっていない。</p></div>
+ <div class="tools"><button class="toolbtn" id="evidenceBtn">証拠を整理する</button><button class="toolbtn" id="storyBtn">事件の概要</button></div>
+</section>
+<section class="card">
+ <h3 class="section">サポート</h3><div class="tools"><button class="toolbtn" id="hintBtn">💡 推理のヒント</button><button class="toolbtn" id="resetBtn">↻ 最初から</button></div><div class="log" id="status">雨の夜。観測所の扉が、音もなく開いた。</div>
+</section>
+</div>
+</div>
+</main>
+<div class="overlay" id="overlay"><div class="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div class="dialogactions" id="dialogChoices"></div><button class="choice close" id="closeBtn">閉じる</button></div></div>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+const itemData={
+ key:["🗝️","真鍮の鍵"],letter:["✉️","破れた手紙"],photo:["🖼️","古い集合写真"],
+ lens:["🔍","ひびの入ったレンズ"],gear:["⚙️","小さな歯車"],logbook:["📖","観測日誌"],crystal:["💎","青い結晶"]
+};
+const rooms={
+ entrance:{name:"観測所の玄関",chapter:"CHAPTER 1 · THE ARRIVAL",emoji:"🏚️",title:"百年目の訪問者",desc:"町はずれの丘に建つ、星降る観測所。\n百年前、この館の主・天野博士は「星の声を記録する」と言い残し、ある夜忽然と姿を消した。\n\nあなたのもとに届いた差出人不明の手紙には、こうあった。\n『真実を知りたければ、星の見えない夜に来なさい。』\n\n玄関の扉は閉じてしまった。まずは館に残されたものを調べよう。",objects:[["壁の額縁","🖼️","写真の端が不自然に浮いている","frame"],["星形の留め具","✦","扉に埋め込まれた古い仕掛け","lock"],["受付台","🗄️","引き出しに小さな鍵穴がある","desk"],["郵便受け","📮","今夜届いたらしい封筒","mail"]]},
+ library:{name:"記録資料室",chapter:"CHAPTER 2 · THE RECORDS",emoji:"📚",title:"消された名前",desc:"壁一面の本棚と、埃をかぶった机。観測日誌の何冊かは、わざとページを破り取られている。\n机の上には、誰かが急いで片づけたような跡が残っている。",objects:[["観測日誌の棚","📖","博士の記録が年代順に並ぶ","shelf"],["古い机","🪑","引き出しの奥に何かありそう","desk2"],["地球儀","🌍","特定の経度に印がある","globe"],["肖像画","🖼️","博士の隣に立つ人物の顔だけが薄い","portrait"]]},
+ study:{name:"館主の書斎",chapter:"CHAPTER 3 · THE LETTER",emoji:"🕯️",title:"届かなかった手紙",desc:"書斎には、封をされた引き出しと古い振り子時計がある。\n机の上のインクは乾いていない。まるで、誰かが今もここで手紙を書いているようだ。",objects:[["振り子時計","🕰️","針が午前零時で止まっている","clock"],["書き物机","✒️","引き出しに封蝋の跡","writing"],["壁の地図","🗺️","観測ドームへの秘密通路が描かれている","map"],["小さな箱","📦","歯車の形をしたくぼみがある","box"]]},
+ machine:{name:"機械室",chapter:"CHAPTER 4 · THE SIGNAL",emoji:"⚙️",title:"星を映す装置",desc:"中央には巨大な星図投影機。壁の配電盤は切られ、床には小さな金属片が散らばっている。\n博士はここで、空にない星を観測していたのだろうか。",objects:[["配電盤","🔌","電源ケーブルが外れている","panel"],["星図投影機","🔭","レンズを取り付ける台座がある","projector"],["工具箱","🧰","歯車式の留め具がついている","toolbox"],["床の金属片","🔩","何かの部品の一部らしい","metal"]]},
+ dome:{name:"観測ドーム",chapter:"FINAL CHAPTER · THE TRUTH",emoji:"🌌",title:"星のない夜空",desc:"天井がゆっくり開き、夜空が姿を現す。\n望遠鏡の先には星がひとつも見えない。それなのに、中央の星座盤だけが淡く光っている。\n\nここに、博士が残した最後の答えがある。",objects:[["大型望遠鏡","🔭","レンズの向こうに何かが見える","telescope"],["星座盤","✨","星の配置が一部だけ欠けている","constellation"],["記録装置","📟","三つの証拠を照合する端末","terminal"],["ドームの扉","🚪","外へ出る扉。まだ開かない","exit"]]}
+};
+let S;
+const fresh=()=>({room:"entrance",items:[],selected:null,flags:{},notes:[],evidence:[],hint:0,history:[],ended:false});
+S=fresh();
+function log(t){S.history.unshift(t);S.history=S.history.slice(0,2);$("status").textContent=S.history.join(" / ")}
+function note(t){if(!S.notes.includes(t))S.notes.push(t)}
+function clue(id,title,body){if(!S.evidence.includes(id)){S.evidence.push(id);note(title+"："+body);log("新しい証拠「"+title+"」を記録した。")}}
+function has(id){return S.items.includes(id)}
+function give(id){if(!has(id)){S.items.push(id);log(itemData[id][1]+"を手に入れた。")}}
+function consume(id){S.items=S.items.filter(x=>x!==id);if(S.selected===id)S.selected=null}
+function open(title,text,choices=[]){
+ $("dialogTitle").textContent=title;$("dialogText").textContent=text;const box=$("dialogChoices");box.replaceChildren();
+ choices.forEach(c=>{const b=document.createElement("button");b.className="choice";b.textContent=c.label;b.onclick=()=>{close();c.run()};box.appendChild(b)});
+ $("overlay").classList.add("open");
+}
+function close(){$("overlay").classList.remove("open")}
+$("closeBtn").onclick=close;
+function move(room){S.room=room;S.selected=null;S.hint=0;render();log(rooms[room].name+"へ移動した。")}
+function render(){
+ const r=rooms[S.room];$("roomName").textContent=r.name;$("chapter").textContent=r.chapter;$("emoji").textContent=r.emoji;$("sceneTitle").textContent=r.title;$("description").textContent=r.desc;
+ const o=$("objects");o.replaceChildren();r.objects.forEach(([name,ico,desc,id])=>{const b=document.createElement("button");b.className="object";const st=document.createElement("strong"),sm=document.createElement("small");st.textContent=ico+" "+name;sm.textContent=desc;b.append(st,sm);b.onclick=()=>interact(id);o.appendChild(b)});
+ const inv=$("inventory");inv.replaceChildren();if(!S.items.length){const d=document.createElement("div");d.className="item empty";d.textContent="まだ持ち物はない。";inv.appendChild(d)}
+ S.items.forEach(id=>{const b=document.createElement("button");b.className="item"+(S.selected===id?" selected":"");b.textContent=itemData[id][0]+" "+itemData[id][1];b.onclick=()=>{S.selected=S.selected===id?null:id;$("itemHelp").textContent=S.selected?itemData[id][1]+"を選択中。使えそうな場所を調べてみよう。":"選択を解除したよ。";render()};inv.appendChild(b)});
+ const n=$("notes");n.replaceChildren();if(!S.notes.length){const p=document.createElement("p");p.textContent="まだ証拠は見つかっていない。";n.appendChild(p)}else S.notes.slice().reverse().forEach(t=>{const p=document.createElement("p");p.textContent="・"+t;n.appendChild(p)});
+ const nav=$("navigation");nav.replaceChildren();
+ const routes={
+ entrance:[["記録資料室","library",S.flags.library]],
+ library:[["玄関","entrance",true],["館主の書斎","study",S.flags.study]],
+ study:[["記録資料室","library",true],["機械室","machine",S.flags.machine]],
+ machine:[["館主の書斎","study",true],["観測ドーム","dome",S.flags.dome]],
+ dome:[["機械室","machine",true]]
+ };
+ (routes[S.room]||[]).forEach(([label,to,enabled])=>{const b=document.createElement("button");b.className="navbtn";b.textContent="→ "+label;b.disabled=!enabled;b.onclick=()=>move(to);nav.appendChild(b)});
+ const count=S.evidence.length;$("progress").style.width=(Math.min(count/17,1)*100)+"%";$("progressText").textContent="発見した証拠 "+count+" / 17";
+}
+function interact(id){
+ const sel=S.selected;
+ switch(id){
+ case "frame":
+  if(sel==="photo"){consume("photo");S.flags.photoPlaced=true;clue("photo","集合写真","博士と助手・澪が同じ懐中時計を持っている。");open("額縁の裏","写真を額縁に戻すと、裏板に鉛筆の文字が見つかった。\n『澪へ。約束を忘れない』");}
+  else if(S.flags.photoFound){open("額縁","写真の裏には『澪へ。約束を忘れない』とある。");}
+  else{S.flags.photoFound=true;give("photo");clue("frame","額縁の裏の写真","博士の隣に若い助手が写っている。写真の裏には何かが隠されていそう。");open("隠された写真","額縁の裏から古い集合写真が落ちてきた。\n博士の隣に立つ人物は、肖像画で顔を消されていた人物と同じ服を着ている。");}break;
+ case "lock":
+  if(S.flags.lock){open("星形の留め具","仕掛けは解除されている。");break}
+  open("星形の留め具","四つの星の刻印がある。壁の案内には『夜空を東から西へ。北の星は最後に』とある。\n星を並べる順番を選ぼう。",[
+   {label:"東 → 南 → 西 → 北",run:()=>{S.flags.lock=true;give("key");clue("starorder","星形の留め具","正しい順番は東→南→西→北。仕掛けの奥から真鍮の鍵が出た。");open("仕掛けが開いた","星が順番に光り、留め具が外れた。中から真鍮の鍵が現れた。");render()}},
+   {label:"北 → 東 → 南 → 西",run:()=>open("違うようだ","案内の文章をもう一度読もう。『北の星は最後』とある。")},
+   {label:"西 → 南 → 東 → 北",run:()=>open("違うようだ","東から西へ進む順番を考えてみよう。")}
+  ]);break;
+ case "desk":
+  if(sel==="key"){consume("key");S.flags.library=true;clue("keydesk","受付台の引き出し","真鍮の鍵は資料室への古い通用口を開く。");open("通用口が開いた","鍵を回すと、壁の一部が静かに開いた。奥は記録資料室へ続いている。");}
+  else open("受付台","引き出しには鍵穴がある。星形の留め具の奥に鍵が隠されていたかもしれない。");break;
+ case "mail":
+  clue("letter","差出人不明の手紙","『博士を探すな。彼が守ったものを探せ』と書かれている。");give("letter");open("今夜の手紙","封筒には、あなた宛ての短い手紙。\n\n『博士を探すな。彼が守ったものを探せ。写真の中に、最初の答えがある。』\n\n差出人の名前は、乱暴に消されている。");break;
+ case "shelf":
+  if(S.flags.logFound){open("観測日誌の棚","日誌は回収済み。背表紙の裏に小さな印が残っている。");break}
+  S.flags.logFound=true;give("logbook");clue("log","観測日誌","観測記録の最終日だけ、日付が二重線で消されている。");open("観測日誌","博士の記録を読む。\n\n『星は空にあるのではない。記憶の中にある。』\n『澪は、あの夜のことをまだ許していない。』\n\n最後のページだけ破り取られている。");break;
+ case "desk2":
+  if(sel==="letter"){consume("letter");S.flags.study=true;clue("letterdesk","手紙の透かし","手紙を机の引き出しに重ねると、隠し通路の図が浮かぶ。");open("隠された図","紙の繊維に残った跡が重なり、書斎へ続く通用口の場所が浮かび上がった。");}
+  else if(S.flags.desk2){open("古い机","引き出しの底に、助手の名前『澪』が刻まれている。");}
+  else{S.flags.desk2=true;clue("deskmark","机の刻印","引き出しの底に『MIO』の文字。助手の名前は澪。");open("机の引き出し","底板に『MIO』と刻まれている。誰かが何度も指でなぞった跡がある。");}break;
+ case "globe":
+  clue("globe","地球儀の印","北緯35度、東経135度。町の古い天文台の位置と一致する。");open("地球儀","小さな赤い印は、この観測所の位置を示している。\nその反対側には、同じ印がもうひとつ。地図にない場所だ。");break;
+ case "portrait":
+  clue("portrait","肖像画","博士の隣にいた助手の顔だけが削り取られている。");open("肖像画","博士の隣に立つ助手の顔だけが削り取られている。胸元には、写真の人物と同じ星形のブローチ。");break;
+ case "clock":
+  if(sel==="gear"){S.flags.clock=true;clue("clock","振り子時計","時計の内部に隠された鍵が、機械室の扉を開く。");give("key");open("時計が動き出した","歯車をはめると時計が動き、零時を打った。振り子の裏から小さな鍵が落ちてきた。");}
+  else open("振り子時計","針は午前零時で止まっている。歯車がひとつ欠けているようだ。");break;
+ case "writing":
+  if(sel==="logbook"){consume("logbook");S.flags.writing=true;clue("writing","博士の書き置き","日誌の余白と机のインク跡を照合すると『澪は約束を守った』と読める。");open("書き置き","日誌を机に広げると、インクの跡が重なった。\n『澪は約束を守った。私は彼女を守るために、真実を隠した。』");}
+  else if(S.flags.writing)open("書き置き","『澪は約束を守った。私は彼女を守るために、真実を隠した。』");
+  else open("書き物机","封蝋の跡が残っている。日誌の余白に、同じ色のインクが付着している。");break;
+ case "map":
+  if(S.flags.study){S.flags.machine=true;clue("map","秘密通路の地図","書斎の壁地図に、機械室へ続く隠し扉が記されている。");open("秘密通路","壁の地図に隠された線が浮かび上がった。書斎の奥から機械室へ進める。");}
+  else open("壁の地図","地図の一部が剥がれている。机の引き出しにある手がかりと関係がありそうだ。");break;
+ case "box":
+  if(sel==="gear"){S.flags.box=true;give("lens");clue("box","小箱の中身","歯車式の箱から、ひびの入ったレンズを発見した。");open("小箱","留め具が外れ、中から古いレンズが出てきた。レンズの縁には『星を映すな、記憶を映せ』と刻まれている。");}
+  else open("小さな箱","歯車の形をしたくぼみがある。小さな歯車がぴったり合いそう。");break;
+ case "panel":
+  if(sel==="key"){consume("key");S.flags.power=true;clue("power","配電盤","古い鍵で配電盤のロックを開け、電源を復旧させた。");open("電源復旧","配電盤のロックが外れた。スイッチを入れると、投影機に淡い光が戻った。");}
+  else open("配電盤","電源ケーブルはつながっているが、主電源のカバーに鍵がかかっている。");break;
+ case "projector":
+  if(!S.flags.power)open("星図投影機","電源が入っていない。配電盤を調べよう。");
+  else if(sel==="lens"){consume("lens");S.flags.projector=true;S.flags.dome=true;clue("projection","投影された星図","光の点は星座ではなく、写真に写った三人の位置を示している。");open("記憶の星図","レンズを取り付けると、天井に星図ではなく古い写真の輪郭が映し出された。\nそこには博士、助手の澪、そしてもうひとりの子どもが写っている。");}
+  else open("星図投影機","レンズの台座が空いている。ひびの入ったレンズを取り付けられそうだ。");break;
+ case "toolbox":
+  if(S.flags.toolbox){open("工具箱","工具箱は空になっている。");break}
+  open("工具箱","中には歯車がひとつだけ残っている。留め具を外す方法を選ぼう。",[
+   {label:"床に落ちた金属片をよく調べる",run:()=>{S.flags.toolbox=true;give("gear");clue("gear","小さな歯車","金属片は工具箱の留め具を回すための部品だった。");open("工具箱が開いた","金属片を使って留め具を回すと、工具箱が開いた。小さな歯車を手に入れた。");render()}},
+   {label:"力いっぱい引っ張る",run:()=>open("開かない","古い留め具はびくともしない。壊さずに開ける方法がありそうだ。")}
+  ]);break;
+ case "metal":
+  clue("metal","床の金属片","工具箱の留め具にはまる、先端の曲がった金属片。");open("金属片","ただの破片ではない。先端が工具のように曲がっている。工具箱の留め具に使えそうだ。");break;
+ case "telescope":
+  if(!S.flags.projector)open("大型望遠鏡","先に投影機を動かそう。");else{clue("telescope","望遠鏡の記録","レンズ越しに見えたのは星ではなく、夜空に向けた小さな光の合図。");open("望遠鏡","望遠鏡をのぞくと、遠くの丘に小さな光が三度またたいた。\n星ではない。誰かが、今も合図を送っている。");}break;
+ case "constellation":
+  if(!S.flags.projector){open("星座盤","まだ星図の投影が終わっていない。");break}
+  open("星座盤","盤面には三つの記号がある。写真の三人と、日誌の言葉を思い出そう。\n\nどの記号が「守る約束」を表している？",[
+   {label:"三つの光がひとつに重なる記号",run:()=>{S.flags.constellation=true;clue("constellation","星座盤の答え","三つの光は家族の記憶を表していた。");open("星座盤が反応した","三つの光が重なり、盤面の奥に隠された記録装置が現れた。");render()}},
+   {label:"ひとつの光だけが離れている記号",run:()=>open("違うようだ","写真に写っていた三人の関係を考えてみよう。")},
+   {label:"すべての光が外を向く記号",run:()=>open("違うようだ","博士が守ろうとしたものは何だったのだろう。")}
+  ]);break;
+ case "terminal":
+  if(!S.flags.constellation||!S.flags.writing){open("記録装置","まだ証拠が足りない。星座盤と書斎の書き置きを確かめよう。");break}
+  if(!S.flags.truth){S.flags.truth=true;clue("truth","最後の記録","博士は失踪したのではなく、澪と子どもを守るため観測所を去った。");open("百年前の真実","記録装置が起動した。\n\n『澪へ。あの日、私は星を見つけたのではない。君とあの子が、もう一度笑える未来を見つけたかった。観測所の事故の責任は私にある。君たちが罪を背負う必要はない。』\n\n続く映像には、博士が観測所を去る姿が映っていた。彼は失踪したのではない。二人を守るため、自分ひとりで責任を引き受けたのだ。");}
+  else open("最後の記録","博士は澪と子どもを守るため、事故の責任をひとりで引き受けて観測所を去った。");break;
+ case "exit":
+  if(S.flags.truth){S.ended=true;open("真実をあばいた","扉が開く。夜明けの光がドームに差し込んだ。\n\nあなたは館主の失踪の真相を解き明かした。最後の手紙には、こう記されていた。\n『真実は、誰かを責めるためではなく、誰かを理解するためにある。』\n\n星降る観測所の長い夜が終わった。",[{label:"エンディングを見る",run:()=>ending()}]);}
+  else open("ドームの扉","まだ記録装置の真実にたどり着いていない。");break;
+ }
+ render();
+}
+function ending(){
+ $("dialogTitle").textContent="THE END";$("dialogText").textContent="星降る観測所 — 館の真実をあばけ\n\nCASE CLOSED\n\n証拠 "+S.evidence.length+" / 7 を発見\n\n百年の沈黙は、あなたの推理によって終わりを迎えた。";$("dialogChoices").replaceChildren();$("closeBtn").textContent="もう一度遊ぶ";$("closeBtn").onclick=()=>{close();$("closeBtn").textContent="閉じる";$("closeBtn").onclick=close;S=fresh();render();log("新しい調査を始めた。")};$("overlay").classList.add("open");
+}
+function hints(){
+ const map={
+ entrance:["郵便受けと額縁を調べて、最初の証拠を集めよう。","星形の留め具の案内は『東から西へ。北は最後』。順番を選んでみよう。","仕掛けから手に入れた鍵を受付台に使うと、資料室へ進める。"],
+ library:["観測日誌、肖像画、地球儀を調べて博士と助手の関係を探ろう。","机の引き出しは手紙を使う場所。手紙の文面と紙の跡をよく見て。","写真に写る人物と、肖像画の消された人物を比べてみよう。"],
+ study:["時計には歯車が必要。小箱にも歯車式の留め具がある。","日誌を持って書き物机を調べると、隠された書き置きが読める。","壁の地図に秘密通路がある。書斎の手がかりを先に集めよう。"],
+ machine:["床の金属片は工具箱の留め具に使える。","工具箱から歯車を手に入れたら、書斎の小箱や時計を調べよう。","配電盤には鍵が必要。投影機にはレンズを使う。"],
+ dome:["投影機を動かしてから星座盤を調べよう。","星座盤の問いは写真に写る三人と、博士の日誌の言葉が手がかり。","書斎の書き置きと星座盤の両方を確認したら、記録装置を調べよう。"]
+ };
+ const a=map[S.room]||["周囲をよく調べよう。"];const i=Math.min(S.hint,a.length-1);open("推理のヒント "+(i+1)+"/"+a.length,a[i]);if(S.hint<a.length-1)S.hint++;
+}
+$("hintBtn").onclick=hints;
+$("storyBtn").onclick=()=>open("事件の概要","百年前、天野博士は助手の澪とともに星降る観測所で研究をしていた。\nある夜、観測所で事故が起き、その後博士は姿を消した。\n\n町では「博士は星を追って消えた」と噂されている。\nしかし、残された記録には不自然な空白が多い。\n\nあなたの目的は、館に残された証拠を集め、博士が隠した真実を明らかにすること。");
+$("evidenceBtn").onclick=()=>{const text=S.evidence.length?S.evidence.map((x,i)=>"証拠 "+(i+1)+"："+({frame:"額縁の裏の写真",starorder:"星形の留め具",letter:"差出人不明の手紙",log:"観測日誌",deskmark:"机の刻印",portrait:"肖像画",globe:"地球儀の印",writing:"博士の書き置き",map:"秘密通路の地図",box:"小箱の中身",gear:"小さな歯車",projection:"投影された星図",telescope:"望遠鏡の記録",constellation:"星座盤の答え",truth:"最後の記録"}[x]||x)).join("\n"):"まだ証拠がない。部屋を調べて記録を集めよう。";open("証拠ファイル",text+"\n\n証拠を集めるほど、事件の輪郭が見えてくる。")};
+$("resetBtn").onclick=()=>open("調査をやり直す？","持ち物、証拠、進行状況がすべてリセットされるよ。",[{label:"最初から始める",run:()=>{S=fresh();render();log("新しい調査を始めた。");open("百年目の訪問者","雨の夜。観測所の扉が、音もなく開いた。まずは玄関を調べよう。")}},{label:"続ける",run:()=>{}}]);
+render();
+open("百年目の訪問者","雨の夜。町はずれの丘に建つ観測所の扉が、音もなく開いた。\n\n百年前に姿を消した館主・天野博士。彼が残した最後の言葉は「星の見えない夜に、真実が見える」だった。\n\n館に隠された真実をあばこう。");
+})();
+</script>
+</body>
+</html>
